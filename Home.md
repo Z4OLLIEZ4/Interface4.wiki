@@ -1,0 +1,22 @@
+The Interface4 API is used as a general utility for all of my plugins. If you'd like to implement it in your own plugin, please see the table of contents below.
+
+# Table of Contents
+* [ActionBar](#ActionBar)
+* [JSON](#JSON)
+* [XMaterial](#XMaterial)
+* [PastebinUtils](#PastebinUtils)
+* [ZipUtils](#ZipUtils)
+* [InventoryUtils](#InventoryUtils)
+* [FakeBlock](#FakeBlock)
+* [CustomBlock](#CustomBlock)
+* [ParticleUtils](#ParticleUtils)
+* [PluginUtils](#PluginUtils)
+* [VersionUtils](#VersionUtils)
+* [GuardianBeam](#GuardianBeam)
+* [ProtectionManager](#ProtectionManager)
+* [PlayerDoubleSneakEvent](#PlayerDoubleSneakEvent)
+* [DirectablePlayerScrollEvent](#DirectablePlayerScrollEvent)
+* [ScrollDirection](#ScrollDirection)
+* [DebugMarker](#DebugMarker)
+* [GUI](#GUI)
+* [BorderStyle](#BorderStyle)
