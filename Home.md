@@ -3,7 +3,14 @@ The Interface4 API is used as a general utility for all of my plugins. If you'd 
 # Table of Contents
 * [ActionBar](#ActionBar)
 * [JSON](#JSON)
+  * [JSON Example](#JSON-Example)
   * [JSONComponent](#JSONComponent)
+    * [JClipboardComponent](#JClipboardComponent)
+    * [JPromptComponent](#JPromptComponent)
+    * [JCommandComponent](#JCommandComponent)
+    * [JWebComponent](#JWebComponent)
+    * [JChatComponent](#JChatComponent)
+    * [JTextComponent](#JTextComponent)
 * [XMaterial](#XMaterial)
 * [PastebinUtils](#PastebinUtils)
 * [ZipUtils](#ZipUtils)
@@ -39,5 +46,7 @@ It is also possible to provide a `CommandSender` argument, where it will return 
 JSON.send(CommandSender sender, JSONComponent... components);
 JSON.send(CommandSender sender, ArrayList<JSONComponent> components);
 ```
+
+## JSON Component
 
 ## JSONComponent
