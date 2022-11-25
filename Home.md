@@ -119,3 +119,18 @@ Accepts two `String` parameters.
 * `hover`
   * The text to display on hover.
   * Can be null.
+
+# XMaterial
+[XMaterial](https://www.spigotmc.org/threads/xseries-xmaterial-xparticle-xsound-xpotion-titles-actionbar-etc.378136/) is not my work, though is included for multi-version material support in my plugins.
+
+# PastebinUtils
+PastebinUtils makes creating pastes on [pastebin](https://pastebin.com/) easy. The documentation on the required arguments is [here](https://pastebin.com/doc_api).
+
+The method will return a `String`, which is the link to the generated paste.
+* pasteName, pasteFormat and expiry can be null.
+* If expiry is null, the post will never expire
+* devKey and content must not be null
+
+```java
+PastebinUtils.createPaste(String devKey, String pasteName, String pasteFormat, String expiry, String content);
+```
