@@ -134,3 +134,82 @@ The method will return a `String`, which is the link to the generated paste.
 ```java
 PastebinUtils.createPaste(String devKey, String pasteName, String pasteFormat, String expiry, String content);
 ```
+
+# ZipUtils
+ZipUtils compresses an array of file names (All must be residing in the plugin data folder) into a zip file that will be formatted into it's own "backups" folder to aid in integrating backup functions and utilities into your plugins. All files provided must contain their suffix (.yml, .schem, etc)
+```java
+ZipUtils.createBackup(JavaPlugin plugin, CommandSender sender, String prefix, ArrayList<String> files);
+ZipUtils.createBackup(JavaPlugin main, ArrayList<String> files);
+ZipUtils.createBackup(JavaPlugin main, String file); ZipUtils.createBackup(JavaPlugin main, CommandSender sender, String prefix, String file);
+```
+
+# InventoryUtils
+At this time, InventoryUtils simply can check whether a player has a slot free in their inventory or not.
+* Will return a boolean value, `true` or `false`
+```java
+InventoryUtils.isSlotFree(Player player);
+```
+# FakeBlock
+FakeBlock acts as a general interface into providing management for "ghost blocks" (Client-side blocks).
+```java
+// Create a fake block
+FakeBlock block = new FakeBlock(location, material);
+// Send the block to a player
+block.addPlayer(player);
+// Reset the block to its server-side counterpart
+block.removePlayer(player);
+// Get the location of the block
+block.getLocation();
+```
+
+# CustomBlock
+CustomBlock is a simple class to be extended upon that only has two default functions, and should only be used as an interface.
+```java
+// Sets the block to a barrier
+CustomBlock#setBarrier(JavaPlugin main, Block block);
+// Sets the block above the block to a barrier
+CustomBlock#setAboveBarrier(JavaPlugin main, Block block)
+```
+The remaining functions in this class as interface-only and you will need to integrate your own methods, as well as call them at appropriate times. This is just a template.
+
+# ParticleUtils
+ParticleUtils is capable of drawing static or moving lines between two locations, with a provided frequency (How many per block) and time to move between the two locations (If relevant)
+```java
+ParticleUtils.drawLine(Location loc1, Location loc2, double frequency, Particle particle);
+ParticleUtils.drawMovingLine(Location loc1, Location loc2, double time, double frequency, Particle particle, JavaPlugin plugin);
+ParticleUtils.drawEffect(Location loc1, Location loc2, double frequency, Effect effect);
+ParticleUtils.drawMovingEffect(Location loc1, Location loc2, double time, double frequency, Effect effect, JavaPlugin plugin);
+ParticleUtils.drawLine(Location loc1, Location loc2, double frequency, Particle particle, DustOptions dustOptions);
+ParticleUtils.drawMovingLine(Location loc1, Location loc2, double time, double frequency, Particle particle, JavaPlugin plugin, DustOptions dustOptions);
+```
+
+# PluginUtils
+PluginUtils has two purposes:
+* To be able to get a `JavaPlugin` instance of a plugin by plugin name
+* To be able to detect server reloads
+
+```java
+PluginUtils.getMain(String plugin) plugin);
+PluginUtils.isReloaded();
+```
+
+# VersionUtils
+
+# GuardianBeam
+[GuardianBeam](https://github.com/SkytAsul/GuardianBeam) is not my work, though is included for multi-version guardian beam support in my plugins.
+
+# ProtectionManager
+
+# PlayerDoubleSneakEvent
+
+# DirectablePlayerScrollEvent
+
+## ScrollDirection
+This is a simple enum used to decide the direction of motion of the scroll wheel in the [DirectablePlayerScrollEvent](#DirectablePlayerScrollEvent).
+
+It contains two values:
+* ScrollDirection.RIGHT
+* ScrollDirection.LEFT
+
+# DebugMarker
+[DebugMarker](https://github.com/dev-hydrogen/debugmarker/) is not my work, though is included for multi-version DebugMarker support in my plugins.
