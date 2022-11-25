@@ -201,8 +201,16 @@ PluginUtils.isReloaded();
 # ProtectionManager
 
 # PlayerDoubleSneakEvent
+Triggered when a player double-taps sneak twice within 400ms of each other. It is non-cancellable.
+* `getPlayer()` returns a `Player` object of the user who double-tapped sneak
+* `getDelay()` returns a `double` of the ms between sneaks
 
 # DirectablePlayerScrollEvent
+Triggered when the player uses the scroll wheel. It is simply used to make detecting the direction of scrolling easier.
+* `getPlayer()` returns a `Player` object of the user who scrolled.
+* `isCancelled()` returns a `boolean` of whether or not the event has been cancelled.
+* `setCancelled(boolean isCancelled)` allows you to set the event cancellation status
+* `getDirection()` returns an enum `ScrollDirection`
 
 ## ScrollDirection
 This is a simple enum used to decide the direction of motion of the scroll wheel in the [DirectablePlayerScrollEvent](#DirectablePlayerScrollEvent).
