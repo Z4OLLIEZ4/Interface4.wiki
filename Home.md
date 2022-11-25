@@ -194,11 +194,45 @@ PluginUtils.isReloaded();
 ```
 
 # VersionUtils
+VersionUtils is an easy way to see whether or not a plugin is using its latest version on Spigot, getting the latest version posted on Spigot, and updating the plugin (provided it is a free resource).
+* projectID is the integer at the end of a plugin's Spigot link (For example, Interface4 has a projectID of 102119 since its resource link is https://www.spigotmc.org/resources/interface4.102119)
+```java
+VersionUtils.isLatest(Plugin plugin, int projectID);
+VersionUtils.getLatest(Plugin plugin, int projectID);
+VersionUtils.isLatestByURL(Plugin plugin, String URL);
+VersionUtils.getLatestByURL(Plugin plugin, String URL);
+```
+
+For auto-updating, it will return a `Boolean` value regarding the update status:
+* `true` - The plugin was successfully updated and the server must be restarted for changes to apply.
+* `false` - An error occurred while updating the plugin
+* `null` - The plugin is already running the latest version.
+```java
+VersionUtils.updatePlugin(Plugin plugin, int projectID);
+VersionUtils.updatePlugin(Plugin plugin, int projectID, String versionURL);
+```
 
 # GuardianBeam
 [GuardianBeam](https://github.com/SkytAsul/GuardianBeam) is not my work, though is included for multi-version guardian beam support in my plugins.
 
 # ProtectionManager
+ProtectionManager has three purposes:
+* To check whether a block can be placed.
+* To check whether a block can be interacted with.
+* To check whether a block can be broken.
+It is designed to hook into numerous other block protection plugins automatically (Even if they do not depend on Interface4) in order to create an easy way to perform these operations without huge amounts of dependencies and checks.
+```java
+boolean canBreak = ProtectionManager.canBreak(JavaPlugin plugin, Location location, Player player);
+boolean canPlace = ProtectionManager.canPlace(JavaPlugin plugin, Location location, Player player);
+boolean canInteract = ProtectionManager.canInteract(JavaPlugin plugin, Location location, Player player);
+```
+
+A full list of integrated plugins is below:
+* Towny
+* WorldGuard
+* Residence
+* Lands
+* GriefPrevention
 
 # PlayerDoubleSneakEvent
 Triggered when a player double-taps sneak twice within 400ms of each other. It is non-cancellable.
