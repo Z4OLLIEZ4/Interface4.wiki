@@ -47,6 +47,6 @@ JSON.send(CommandSender sender, JSONComponent... components);
 JSON.send(CommandSender sender, ArrayList<JSONComponent> components);
 ```
 
-## JSON Component
+## JSON Example
 
 ## JSONComponent
