@@ -27,6 +27,7 @@ The Interface4 API is used as a general utility for all of my plugins. If you'd 
   * [ScrollDirection](#ScrollDirection)
 * [DebugMarker](#DebugMarker)
 * [GUI](#GUI)
+  * [GUI Example](GUI-Example)
   * [BorderStyle](#BorderStyle)
 
 # ActionBar
@@ -255,3 +256,15 @@ It contains two values:
 
 # DebugMarker
 [DebugMarker](https://github.com/dev-hydrogen/debugmarker/) is not my work, though is included for multi-version DebugMarker support in my plugins.
+
+# GUI
+## GUI Example
+## BorderStyle
+This is a simple enum used to decide how the border of a [GUI](#GUI) is drawn.
+* `FULL` - Will surround the entire GUI
+* `VERTICAL` - Will fill the left and right columns of the GUI
+* `HORIZONTAL` - Will fill the top and bottom columns of the GUI
+* `TOP_ONLY` - Will only fill the top column of the GUI
+* `BOTTOM_ONLY` - Will only fill the bottom column of the GUI
+* `LEFT_ONLY` - Will only fill the left column of the GUI
+* `RIGHT_ONLY` - Will only fill the right column of the GUI
