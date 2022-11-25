@@ -261,7 +261,19 @@ It contains two values:
 Section not yet documented
 
 ## GUI Example
-Section not yet documented
+```java
+// Create a new GUI of size 45 (5 rows)
+GUI myCustomGUI = new GUI(JavaPlugin plugin, 45, Player player);
+// Set the full outer border of the GUI to redstone blocks
+myCustomGUI.setBorder(new ItemStack(Material.REDSTONE_BLOCK), BorderStyle.FULL);
+// Sets the full background of the GUI to diamond blocks
+myCustomGUI.setBackground(new ItemStack(Material.DIAMOND_BLOCK));
+// Sets the item in slot 25 to a stone block, which when pressed sends the player a message
+myCustomGUI.setItem(25, new ItemStack(Material.STONE), (InventoryClickEvent event) -> {
+    event.getWhoClicked().sendMessage("You clicked the stone button");
+    event.setCancelled(true);
+});
+```
 
 ## BorderStyle
 This is a simple enum used to decide how the border of a [GUI](#GUI) is drawn.
