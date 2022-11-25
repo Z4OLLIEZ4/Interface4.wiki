@@ -47,6 +47,75 @@ JSON.send(CommandSender sender, JSONComponent... components);
 JSON.send(CommandSender sender, ArrayList<JSONComponent> components);
 ```
 
-## JSON Example
+### JSON Example
+```java
+JTextComponent text = new JTextComponent("This is raw text with a hover", "this is the hover text");
+JWebComponent webText = new JWebComponent("This will open a website when clicked", "this is the hover text", "https://www.google.com");
+JCommandComponent commandText = new JCommandComponent("This will run a command when clicked", "this is the hover text", "this is the command");
+JSON.send(player, text, webText, commandText); // Unlimited components can be supplied and will be automagically appended
+```
 
-## JSONComponent
+# JSONComponent
+## JClipboardComponent
+Accepts three `String` parameters.
+* `display`
+  * The text to display.
+  * Cannot be null.
+* `hover`
+  * The text to display on hover.
+  * Can be null.
+* `clipboard`
+  * The text to copy to the clipboard on-click.
+  * Can be null.
+## JPromptComponent
+Accepts three `String` parameters.
+* `display`
+  * The text to display.
+  * Cannot be null.
+* `hover`
+  * The text to display on hover.
+  * Can be null.
+* `prompt`
+  * The prompt to add to the textbox on-click.
+  * Can be null.
+## JCommandComponent
+Accepts three `String` parameters.
+* `display`
+  * The text to display.
+  * Cannot be null.
+* `hover`
+  * The text to display on hover.
+  * Can be null.
+* `command`
+  * The command to run on-click.
+  * Can be null.
+## JWebComponent
+Accepts three `String` parameters.
+* `display`
+  * The text to display.
+  * Cannot be null.
+* `hover`
+  * The text to display on hover.
+  * Can be null.
+* `website`
+  * The website URL to open on-click.
+  * Can be null.
+## JChatComponent
+Accepts three `String` parameters.
+* `display`
+  * The text to display.
+  * Cannot be null.
+* `hover`
+  * The text to display on hover.
+  * Can be null.
+* `text`
+  * The text to chat on click
+  * Can be null.
+## JTextComponent
+Accepts two `String` parameters.
+* `display`
+  * The text to display.
+  * Cannot be null.
+* `hover`
+  * The text to display on hover.
+  * Can be null.
