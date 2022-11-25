@@ -258,7 +258,11 @@ It contains two values:
 [DebugMarker](https://github.com/dev-hydrogen/debugmarker/) is not my work, though is included for multi-version DebugMarker support in my plugins.
 
 # GUI
+Section not yet documented
+
 ## GUI Example
+Section not yet documented
+
 ## BorderStyle
 This is a simple enum used to decide how the border of a [GUI](#GUI) is drawn.
 * `FULL` - Will surround the entire GUI
