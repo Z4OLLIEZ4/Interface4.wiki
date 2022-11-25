@@ -27,7 +27,7 @@ The Interface4 API is used as a general utility for all of my plugins. If you'd 
   * [ScrollDirection](#ScrollDirection)
 * [DebugMarker](#DebugMarker)
 * [GUI](#GUI)
-  * [GUI Example](GUI-Example)
+  * [GUI Example](#GUI-Example)
   * [BorderStyle](#BorderStyle)
 
 # ActionBar
