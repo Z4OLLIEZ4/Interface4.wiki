@@ -258,7 +258,55 @@ It contains two values:
 [DebugMarker](https://github.com/dev-hydrogen/debugmarker/) is not my work, though is included for multi-version DebugMarker support in my plugins.
 
 # GUI
-Section not yet documented
+The GUI class is a simple inventory creator that automatically registers and dispatches of the necessary listeners. It is capable of storing multiple pages, having close actions and assigning actions to `ItemStack`s.
+
+It is also handy in creating GUI borders and backgrounds which stay correct to the provided GUI size, and when the size provided is `5`, the GUI type will be automatically turned into a hopper.
+
+If multiple players are sent the same GUI (through the use of `GUI#addPlayer(Player player)`), then all players seeing the GUI will see live changes which others make.
+
+In order to construct a new GUI:
+
+```java
+GUI gui = new GUI(JavaPlugin plugin, int size, String title) // Creates a new GUI object
+GUI gui = GUI(JavaPlugin plugin, int size, String title, Player... players) // Creates a new GUI object, and opens it to any provided players
+```
+
+Internal methods provided:
+```java
+GUI#setTitle(String title); // Will change the title of the GUI. This does not require players to re-open the GUI to take effect.
+GUI#getTitle(); // Will return a String of the GUI title
+GUI#setBorder(ItemStack item, BorderStyle style); // Will apply a border to the GUI of the item provided, in the style provided
+GUI#setBackground(ItemStack item); // Will set all empty slots in the GUI to the item provided
+GUI#addPlayer(Player player); // Will open the GUI for the provided player
+GUI#removePlayer(Player player); // Will remove the GUI for the provided player
+GUI#getSize(); // Will return an int value of the GUI size provided
+GUI#getPlayers(); // Will return an ArrayList<Player> object of the players who currently have the GUI open
+GUI#getRawInventory(); // Will return the Bukkit Inventory object of the GUI
+GUI#getPlugin(); // Will return the JavaPlugin object to the GUI
+GUI#isPaged(); // Will return a boolean value, true if the GUI is paged, false otherwise.
+GUI#setPaged(); // Will make the GUI paged
+GUI#getMaxPages(); // Returns the int value of the max pages the GUI has
+GUI#setMaxPages(int maxPages); // Sets the max pages the GUI has. GUI#setPaged() must also be run for this to have an effect.
+GUI#setPage(int page); // Sets the current page value
+GUI#clear(); // Clears all items in the GUI and removes the function of their clickable functions provided.
+GUI#isLocked(); // Will return a boolean value, true if the GUI is locked, false otherwise.
+GUI#setLocked(boolean locked); // Will lock the GUI, meaning players cannot input or remove items from it in any way.
+
+// Sets the function which will fire when the GUI is closed.
+GUI#setCloseFunction((InventoryCloseEvent event) -> {
+  
+});
+
+// Sets the item to the provided slot and assigns a click function to it. This can be null to give it no function. 
+GUI#setItem(int slot, ItemStack item, (InventoryClickEvent event) -> {
+  
+});
+
+// Sets the item to the first available slot and assigns a click function to it. This can be null to give it no function.
+GUI#addItem(ItemStack item, (InventoryClickEvent event) -> {
+  
+}); 
+```
 
 ## GUI Example
 ```java
