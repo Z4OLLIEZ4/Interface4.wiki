@@ -258,7 +258,7 @@ It contains two values:
 [DebugMarker](https://github.com/dev-hydrogen/debugmarker/) is not my work, though is included for multi-version DebugMarker support in my plugins.
 
 # GUI
-The GUI class is a simple inventory creator that automatically registers and dispatches of the necessary listeners. It is capable of storing multiple pages, having close actions and assigning actions to `ItemStack`s.
+The GUI class is a simple inventory creator that automatically registers and dispatches of the necessary listeners. It is capable of storing multiple pages, having close actions and assigning actions to `ItemStack`'s.
 
 It is also handy in creating GUI borders and backgrounds which stay correct to the provided GUI size, and when the size provided is `5`, the GUI type will be automatically turned into a hopper.
 
