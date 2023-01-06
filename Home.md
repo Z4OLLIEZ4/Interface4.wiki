@@ -234,6 +234,7 @@ A full list of integrated plugins is below:
 * Residence
 * Lands
 * GriefPrevention
+* FactionsUUID
 
 # PlayerDoubleSneakEvent
 Triggered when a player double-taps sneak twice within 400ms of each other. It is non-cancellable.
