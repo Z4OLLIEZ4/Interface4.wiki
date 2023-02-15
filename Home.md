@@ -269,7 +269,7 @@ In order to construct a new GUI:
 
 ```java
 GUI gui = new GUI(JavaPlugin plugin, int size, String title) // Creates a new GUI object
-GUI gui = GUI(JavaPlugin plugin, int size, String title, Player... players) // Creates a new GUI object, and opens it to any provided players
+GUI gui = new GUI(JavaPlugin plugin, int size, String title, Player... players) // Creates a new GUI object, and opens it to any provided players
 ```
 
 Internal methods provided:
