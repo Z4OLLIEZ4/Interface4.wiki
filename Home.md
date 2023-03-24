@@ -292,6 +292,8 @@ GUI#setPage(int page); // Sets the current page value
 GUI#clear(); // Clears all items in the GUI and removes the function of their clickable functions provided.
 GUI#isLocked(); // Will return a boolean value, true if the GUI is locked, false otherwise.
 GUI#setLocked(boolean locked); // Will lock the GUI, meaning players cannot input or remove items from it in any way.
+GUI#isDragLocked(); // Will return a boolean value, true if the GUI cannot have items dragged within, false otherwise. Defaults to true
+GUI#setDragLocked(boolean dragLock); // Sets the drag lock status
 
 // Sets the function which will fire when the GUI is closed.
 GUI#setCloseFunction((InventoryCloseEvent event) -> {
@@ -305,6 +307,16 @@ GUI#setItem(int slot, ItemStack item, (InventoryClickEvent event) -> {
 
 // Sets the item to the first available slot and assigns a click function to it. This can be null to give it no function.
 GUI#addItem(ItemStack item, (InventoryClickEvent event) -> {
+  
+}); 
+
+// Sets the function which will fire when the GUI has items dragged within.
+GUI#addDragAction(InventoryDragEvent event) -> {
+  
+}); 
+
+// Sets the function which will fire when the GUI is clicked.
+GUI#addClickAction(InventoryClickEvent event) -> {
   
 }); 
 ```
