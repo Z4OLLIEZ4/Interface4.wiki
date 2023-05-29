@@ -29,6 +29,7 @@ The Interface4 API is used as a general utility for all of my plugins. If you'd 
 * [GUI](#GUI)
   * [GUI Example](#GUI-Example)
   * [BorderStyle](#BorderStyle)
+* [Vehicles](Vehicles)
 
 # ActionBar
 Sending ActionBar based messages simply takes a `Player` and `String` argument
@@ -345,3 +346,35 @@ This is a simple enum used to decide how the border of a [GUI](#GUI) is drawn.
 * `BOTTOM_ONLY` - Will only fill the bottom column of the GUI
 * `LEFT_ONLY` - Will only fill the left column of the GUI
 * `RIGHT_ONLY` - Will only fill the right column of the GUI
+
+## Vehicles
+
+In order to create your own vehicle, it is first necessary to create a class extending Vehicle. This will be our base.
+```java
+public class CustomVehicle extends Vehicle {
+
+	public CustomVehicle() {
+		super(double topSpeed, double accelerationMultiplier, boolean shouldRotate, boolean canReverse, boolean canStep, boolean canFly, boolean canMoveOnGround, boolean airtight, ItemStack stack);
+	}
+
+}
+```
+Here is a breakdown of the arguments:
+| Argument | Data type | Function |
+|---|---|---|
+| topSpeed | double | Dictates the maximum velocity vector the vehicle can reach |
+| accelerationMultiplier | double | Dictates the acceleration the vehicle will use when being controlled (MUST BE GREATER THAN 1) |
+| shouldRotate | boolean | Dictates whether the vehicle model should rotate with where the player looks |
+| canReverse | boolean | Dictates whether the vehicle can move backwards |
+| canStep | boolean | Dictates whether the vehicle should automatically jump up one-block spaces |
+| canFly | boolean | Dictates whether the vehicle can fly whilst holding the spacebar |
+| canMoveOnGround | boolean | Dictates whether the vehicle can move whilst on the ground |
+| airtight | boolean | Dictates whether the player is safe from space exposure whilst using the vehicle |
+| stack | ItemStack | The actual item the vehicle is. This is the model that will display and that players can place to get the vehicle |
+
+It is then important to register your newly created Vehicle with Space, so that it can actually have function and work within the Vehicle ecosystem. In order to do this, use the following method:
+```java
+VehicleManager.registerVehicle(new CustomVehicle())
+```
+
+Where `new CustomVehicle()` is our Vehicle class we just created. This should only be accessed in a static way as shown above.
