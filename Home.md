@@ -351,7 +351,7 @@ This is a simple enum used to decide how the border of a [GUI](#GUI) is drawn.
 * `LEFT_ONLY` - Will only fill the left column of the GUI
 * `RIGHT_ONLY` - Will only fill the right column of the GUI
 
-## Vehicles
+# Vehicles
 
 In order to create your own vehicle, it is first necessary to create a class extending Vehicle. This will be our base.
 ```java
@@ -382,3 +382,31 @@ VehicleManager.registerVehicle(new CustomVehicle())
 ```
 
 Where `new CustomVehicle()` is our Vehicle class we just created. This should only be accessed in a static way as shown above.
+
+## VehicleRideEvent
+Triggered when the player sits on a vehicle.
+* `getPlayer()` returns the relevant `Player` object.
+* `getVehicle()` returns the relevant `Vehicle` object
+* `isCancelled()` returns a `boolean` of whether or not the event has been cancelled.
+* `setCancelled(boolean isCancelled)` allows you to set the event cancellation status
+
+## VehicleMoveEvent
+Triggered when the player moves a vehicle.
+* `getPlayer()` returns the relevant `Player` object.
+* `getVehicle()` returns the relevant `Vehicle` object
+* `isCancelled()` returns a `boolean` of whether or not the event has been cancelled.
+* `setCancelled(boolean isCancelled)` allows you to set the event cancellation status
+
+## VehiclePlaceEvent
+Triggered when the player places a vehicle.
+* `getPlayer()` returns the relevant `Player` object.
+* `getVehicle()` returns the relevant `Vehicle` object
+* `isCancelled()` returns a `boolean` of whether or not the event has been cancelled.
+* `setCancelled(boolean isCancelled)` allows you to set the event cancellation status
+
+## VehicleBreakEvent
+Triggered when the player breaks a vehicle.
+* `getPlayer()` returns the relevant `Player` object.
+* `getVehicle()` returns the relevant `Vehicle` object
+* `isCancelled()` returns a `boolean` of whether or not the event has been cancelled.
+* `setCancelled(boolean isCancelled)` allows you to set the event cancellation status
