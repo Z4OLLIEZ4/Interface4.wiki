@@ -372,7 +372,7 @@ Here is a breakdown of the arguments:
 | airtight | boolean | Dictates whether the player is safe from space exposure whilst using the vehicle |
 | stack | ItemStack | The actual item the vehicle is. This is the model that will display and that players can place to get the vehicle |
 
-It is then important to register your newly created Vehicle with Space, so that it can actually have function and work within the Vehicle ecosystem. In order to do this, use the following method:
+It is then important to register your newly created Vehicle with Interface4, so that it can actually have function and work within the Vehicle ecosystem. In order to do this, use the following method:
 ```java
 VehicleManager.registerVehicle(new CustomVehicle())
 ```
