@@ -30,6 +30,10 @@ The Interface4 API is used as a general utility for all of my plugins. If you'd 
   * [GUI Example](#GUI-Example)
   * [BorderStyle](#BorderStyle)
 * [Vehicles](#Vehicles)
+  * [VehicleRideEvent](#VehicleRideEvent)
+  * [VehicleMoveEvent](#VehicleMoveEvent)
+  * [VehiclePlaceEvent](#VehiclePlaceEvent)
+  * [VehicleBreakEvent](#VehicleBreakEvent)
 
 # ActionBar
 Sending ActionBar based messages simply takes a `Player` and `String` argument
