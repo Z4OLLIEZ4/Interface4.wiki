@@ -41,6 +41,11 @@ Sending ActionBar based messages simply takes a `Player` and `String` argument
 ActionBar.send(Player player, String message);
 ```
 
+Alternatively, ActionBar messages can take any amount of BaseComponent arguments, to allow for different formatting and fonts in the same ActionBar.
+```java
+ActionBar.send(Player player, BaseComponent... components);
+```
+
 # JSON
 The JSON utility is responsible for sending the player automatically formatted and joined, version-proof JSON messages in chat.
 ```java
